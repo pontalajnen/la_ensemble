@@ -1,0 +1,1 @@
+experiment_results/cifar100_resnet18_no_SAM/mn=resnet18_cifar100_SGD_nomom_ensemble-epoch=200-val_loss=0.946-rho=0.05-adaptive=False.pth

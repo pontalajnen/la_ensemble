@@ -4,6 +4,17 @@ import torch
 from torch.utils.data import DataLoader
 # import os
 from torch_uncertainty.datamodules import CIFAR10DataModule, ImageNetDataModule, CIFAR100DataModule, MNISTDataModule
+
+# Workaround for torch_uncertainty 0.7.0.post1: CIFAR100C.__init__ was overridden
+# to accept only **kwargs, but CIFAR100DataModule.prepare_data calls
+# self.shift_dataset(self.root, ...) positionally. Re-add positional root.
+from torch_uncertainty.datasets.classification.cifar.cifar_c import CIFAR100C as _CIFAR100C
+_orig_cifar100c_init = _CIFAR100C.__init__
+def _cifar100c_init(self, root=None, **kwargs):
+    if root is not None and "root" not in kwargs:
+        kwargs["root"] = root
+    _orig_cifar100c_init(self, **kwargs)
+_CIFAR100C.__init__ = _cifar100c_init
 from transformers import ViTImageProcessor
 from transformers import AutoTokenizer, DataCollatorWithPadding
 from datasets import load_dataset
@@ -217,6 +228,8 @@ def load_vision_dataset(args, data_path):
     if eval_ood:
         ood_loader = dm.test_dataloader()[1]
         images, labels = next(iter(ood_loader))
+    else:
+        ood_loader = None
 
     dm.setup("fit")
     train_loader = dm.train_dataloader()
