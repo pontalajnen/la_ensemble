@@ -4,3 +4,5 @@ c100_sgd_nomom,cifar100,resnet18,sgd_single,0.7494,5.8004,1.0185,0.9937,0.0307,2
 c100_sgd_nomom_packed,cifar100,resnet18_packed,sgd_packed,0.7534,3.9328,0.9437,0.9934,0.0464,21.9514
 c100_deep_ens4_nomom,cifar100,resnet18_ensemble,sgd_ensemble,0.7713,4.2361,0.8949,0.9927,0.0315,31.7998
 c100_sgld_hot3e-2_burn150,cifar100,resnet18,sgld,0.7385,4.0092,1.0189,,,
+c100_sgld_hot3e-2_burn150_packed,cifar100,resnet18_packed,sgld,0.7444,3.3604,0.9568,,,
+c100_sgld_hot3e-2_burn150_ens4,cifar100,resnet18_ensemble,sgld,0.7669,3.5738,0.8939,,,

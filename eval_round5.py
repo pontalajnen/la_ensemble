@@ -199,13 +199,13 @@ def main():
     print("\n=== Round 5 summary ===")
     print(f"{'slug':38s} {'dataset':8s} {'acc':>7s} {'ECE%':>7s} "
           f"{'NLL':>7s} {'OOD':>7s}")
+    def _f(s):
+        return f"{float(s):7.3f}" if s else "      —"
     for r in csv.DictReader(open(CSV_PATH)):
         if r["clean_accuracy"]:
             print(f"{r['slug']:38s} {r['dataset']:8s} "
                   f"{float(r['clean_accuracy']):7.4f} "
-                  f"{float(r['ECE']):7.3f} "
-                  f"{float(r['nll']):7.3f} "
-                  f"{float(r['OOD AUROC']):7.3f}")
+                  f"{_f(r['ECE'])} {_f(r['nll'])} {_f(r['OOD AUROC'])}")
     print(f"\nCSV: {CSV_PATH}")
 
 
